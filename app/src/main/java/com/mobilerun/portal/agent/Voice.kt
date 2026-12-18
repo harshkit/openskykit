@@ -181,14 +181,15 @@ object Voice {
         return heard?.trim()?.takeIf { it.isNotEmpty() }
     }
 
-    private val YES = Regex("""(?i)\b(yes|yeah|do it|send it|go ahead|confirm|haan)\b""")
+    // Yes must be the whole utterance ("yes", "send it"), so a "yes" inside a sentence from a video does not count.
+    private val YES = Regex("""(?i)^\s*(yes|yeah|yes please|do it|send it|yes send it|go ahead|confirm|haan|haan ji)\s*[.!]?\s*$""")
     private val NO = Regex("""(?i)\b(no|nope|cancel|don'?t|stop|nahi|mat)\b""")
 
     /** true = yes, false = no, null = unclear */
     fun yesNo(s: String?): Boolean? = when {
         s == null -> null
         NO.containsMatchIn(s) -> false
-        YES.containsMatchIn(s) -> true
+        YES.matches(s) -> true
         else -> null
     }
 

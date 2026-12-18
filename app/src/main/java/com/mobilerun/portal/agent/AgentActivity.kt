@@ -415,6 +415,7 @@ class AgentActivity : Activity() {
         val voice = section("Voice",
             row("Speak replies", toggle("speak", true)),
             row("Keep listening after a task", toggle("conversation", true)),
+            row("Say yes to approve sends", toggle("voice_yes", true)),
         )
 
         val sizeValue = value("").apply { typeface = Typeface.MONOSPACE }

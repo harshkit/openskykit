@@ -134,6 +134,7 @@ object AgentRunner {
     fun start(ctx: Context, firstTask: String, onLog: (String) -> Unit): String? {
         val app = ctx.applicationContext
         val p = prefs(app)
+        voiceYes = p.getBoolean("voice_yes", true)
         val pr = provider(p)
         check(pr)?.let { return it }
         val key = pr.key; val model = pr.model
@@ -227,6 +228,7 @@ object AgentRunner {
 
     /** Taps that send, pay, post or delete always need the user's OK — enforced here, not left to the model. */
     private val SENSITIVE = Regex("""(?i)\b(send|post|publish|share|pay|payment|purchase|buy|order|checkout|delete|remove|uninstall|submit|transfer|confirm|reply|tweet|upload|call)\b""")
+    @Volatile private var voiceYes = true
     private val TAP_ONLY = Regex("""(?i)\b(pay|payment|purchase|buy|checkout|transfer|delete|remove|uninstall)\b""")
     private val MESSAGING = Regex("""(?i)whatsapp|telegram|messag|mms|sms|gmail|email|instagram|messenger|signal|snapchat|twitter|linkedin|slack|discord""")
 
@@ -234,7 +236,7 @@ object AgentRunner {
         onLog("? $question")
         Voice.say(question.substringBefore("\n"))
         // Money and deletions: a tap only, so audio from a video or another app can't say yes.
-        AgentOverlay.voiceAnswer = !TAP_ONLY.containsMatchIn(words(question))
+        AgentOverlay.voiceAnswer = voiceYes && !TAP_ONLY.containsMatchIn(words(question))
         val ok = AgentOverlay.confirm(question)
         onLog(if (ok) "  ✓ approved" else "  ✗ declined")
         return ok
