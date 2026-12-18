@@ -281,25 +281,16 @@ class MobilerunAccessibilityService : AccessibilityService(), ConfigManager.Conf
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
-        TriggerRuntime.initialize(this)
 
+        // OpenskyKit: no touch-exploration takeover, no network servers, no keep-alive/cloud.
         serviceInfo = AccessibilityServiceInfo().apply {
             eventTypes = AccessibilityEvent.TYPES_ALL_MASK
-
             packageNames = null
-
             feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
-
-            // Set flags for better access
             flags = AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS or
                     AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or
-                    AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
-
-            // Enable screenshot capability (API 34+)
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                flags = flags or AccessibilityServiceInfo.FLAG_REQUEST_2_FINGER_PASSTHROUGH
-            }
-            // Lets Skydive type into the focused field without switching the user's keyboard.
+                    AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS or
+                    AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
                 flags = flags or AccessibilityServiceInfo.FLAG_INPUT_METHOD_EDITOR
             }
@@ -308,16 +299,6 @@ class MobilerunAccessibilityService : AccessibilityService(), ConfigManager.Conf
         applyConfiguration()
 
         startPeriodicUpdates()
-
-        startSocketServerIfEnabled()
-        startWebSocketServerIfEnabled()
-        val keepAliveReconcileResult = KeepAliveController.reconcileBestEffort(this)
-        keepAliveReconcileResult.deferredReason?.let { reason ->
-            Log.w(
-                TAG,
-                "Deferred keep-awake reconcile during accessibility startup: $reason",
-            )
-        }
 
         Log.d(TAG, "Accessibility service connected and configured")
         connectedState.value = true

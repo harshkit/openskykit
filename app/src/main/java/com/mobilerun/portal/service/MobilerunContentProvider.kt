@@ -613,7 +613,7 @@ private fun buildCloudTaskSettings(
 class MobilerunContentProvider : ContentProvider() {
     companion object {
         private const val TAG = "MobilerunContentProvider"
-        private const val AUTHORITY = "com.mobilerun.portal"
+        private const val AUTHORITY = "com.openskykit.app"
         private const val A11Y_TREE = 1
         private const val PHONE_STATE = 2
         private const val PING = 3

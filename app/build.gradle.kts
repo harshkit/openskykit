@@ -8,7 +8,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.mobilerun.portal"
+        applicationId = "com.openskykit.app"
         minSdk = 26
         targetSdk = 34
         versionCode = (project.findProperty("versionCode") as String).toInt()
@@ -19,7 +19,7 @@ android {
 
         val updateFeedUrl =
             (project.findProperty("updateFeedUrl") as String?)
-                ?: "https://github.com/droidrun/mobilerun-portal/releases/latest/download/latest.json"
+                ?: "about:blank"
         buildConfigField(
             "String",
             "UPDATE_FEED_URL",
@@ -38,10 +38,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(System.getenv("DROIDRUN_KEYSTORE_PATH") ?: "/dev/null")
-            storePassword = System.getenv("DROIDRUN_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("DROIDRUN_KEYSTORE_KEY_ALIAS")
-            keyPassword = System.getenv("DROIDRUN_KEYSTORE_KEY_PASSWORD")
+            storeFile = file(System.getenv("OPENSKYKIT_KEYSTORE_PATH") ?: "/dev/null")
+            storePassword = System.getenv("OPENSKYKIT_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("OPENSKYKIT_KEYSTORE_KEY_ALIAS")
+            keyPassword = System.getenv("OPENSKYKIT_KEYSTORE_KEY_PASSWORD")
         }
     }
 

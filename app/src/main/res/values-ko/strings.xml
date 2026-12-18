@@ -1,8 +1,8 @@
 <resources>
     <!-- Korean UI localization for upstream Mobilerun Portal v0.8.2.
          Brand, protocol identifiers, paths, and API tokens remain unchanged. -->
-    <string name="app_name">Mobilerun Portal</string>
-    <string name="accessibility_service_description">Mobilerun Portal은 화면의 UI 요소를 인식하고 시각적으로 표시합니다. 화면 계층을 분석하여 사용자가 볼 수 있는 요소를 파악하며, UI 분석과 자동화에 활용됩니다.</string>
+    <string name="app_name">OpenskyKit</string>
+    <string name="accessibility_service_description">OpenskyKit is your personal phone assistant. When you give it a task by voice or text, it reads what is on screen and taps, types and scrolls for you to complete that task. It only acts on tasks you start, and you can stop it at any time from the status bar at the top of the screen. It also listens for your chosen button shortcut to open itself.</string>
     <string name="keyboard_name">Mobilerun 키보드</string>
     <string name="keyboard_on">Mobilerun 키보드</string>
 

@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Mobilerun Portal</string>
-    <string name="accessibility_service_description">Mobilerun Portal identifies and visualizes UI elements on screen. This service helps to detect which elements are visible to the user by examining the layers of the UI, which is useful for UI analysis and automation.</string>
+    <string name="app_name">OpenskyKit</string>
+    <string name="accessibility_service_description">OpenskyKit is your personal phone assistant. When you give it a task by voice or text, it reads what is on screen and taps, types and scrolls for you to complete that task. It only acts on tasks you start, and you can stop it at any time from the status bar at the top of the screen. It also listens for your chosen button shortcut to open itself.</string>
     <string name="keyboard_name">Mobilerun Keyboard</string>
     <string name="keyboard_on">Mobilerun Keyboard</string>
 
